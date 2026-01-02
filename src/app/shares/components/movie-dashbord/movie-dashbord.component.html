@@ -1,0 +1,45 @@
+
+
+		<div class="container-fluid mt-5">
+			<div class="row" id="movieContainer">
+				<div class="col-md-4 mb-4" *ngFor="let movieObj of movieData">
+					<div class="card">
+						<figure class="movieCard">
+							<!-- img --->
+							<img [src]="'https://image.tmdb.org/t/p/w500/' + movieObj.backdrop_path "
+							[title]="movieObj.title || movieObj.original_title"
+							[alt]="movieObj.title || movieObj.original_title">
+							
+							<figcaption>
+								<div class="titleInfo">
+									<div class="row">
+										<div class="col-10">
+											<h2>{{movieObj.title || movieObj.original_title}}</h2>
+										</div>
+										<div class="col-2">
+											<h3>
+                                                <span 
+                                                [ngClass]="{
+                                                    'badge-success': movieObj.vote_average > 7,
+                                                    'badge-warning':movieObj.vote_average >= 5 && movieObj.vote_average < 7,
+                                                    'badge-danger': movieObj.vote_average < 5
+                                                }"
+                                                class="badge ">
+                                                {{movieObj.vote_average}}
+                                            </span></h3>
+										</div>
+									</div>
+								</div>
+								
+								<div class="overview">
+									<h5>Move Name</h5>
+									<p>
+										{{movieObj.overview}}
+									</p>
+								</div>
+							</figcaption>
+						</figure>
+					</div>
+				</div>
+			</div>
+		</div>
